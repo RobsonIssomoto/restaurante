@@ -44,8 +44,14 @@ export default function Home() {
             aria-hidden
             className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/45 to-black/15"
           />
+          {/* Escurece o lado do texto sem apagar a foto inteira. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-linear-to-r from-black/65 via-black/30 to-transparent"
+          />
           <div className="text-on-dark mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-6 pt-32 pb-20">
-            <p className="text-on-dark-accent mb-5 text-sm font-semibold tracking-[0.3em] uppercase [text-shadow:0_1px_8px_rgb(0_0_0/0.5)]">
+            <p className="text-on-dark mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.25em] uppercase [text-shadow:0_1px_10px_rgb(0_0_0/0.7)]">
+              <span aria-hidden className="bg-on-dark-accent h-px w-10" />
               {restaurante.tagline} · desde 2014
             </p>
             <h1
