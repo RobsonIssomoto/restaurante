@@ -7,9 +7,11 @@ export default function NotFound() {
       <p className="text-muted-foreground mt-4 max-w-[50ch]">
         O endereço pode ter mudado ou sido digitado errado.
       </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <ButtonLink href="/">Voltar para o início</ButtonLink>
-        <ButtonLink href="/cardapio" variant="outline">
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+        <ButtonLink href="/" className="sm:w-60">
+          Voltar para o início
+        </ButtonLink>
+        <ButtonLink href="/cardapio" variant="outline" className="sm:w-60">
           Ver cardápio
         </ButtonLink>
       </div>

@@ -148,11 +148,12 @@ export function CtaBand({ title, text }: { title: ReactNode; text?: string }) {
           <h2 className="max-w-[18ch] text-[clamp(2rem,4.5vw,3.25rem)]">{title}</h2>
           {text && <p className="text-on-dark/80 mt-3 max-w-[48ch]">{text}</p>}
         </div>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/reservas" variant="light">
+        {/* Mesmo padrão do hero: botões iguais; no celular, largura toda. */}
+        <div className="flex w-full shrink-0 flex-col gap-4 sm:w-auto sm:flex-row">
+          <ButtonLink href="/reservas" variant="light" className="sm:w-52">
             Reservar mesa
           </ButtonLink>
-          <ButtonLink href="/cardapio" variant="outline-light">
+          <ButtonLink href="/cardapio" variant="outline-light" className="sm:w-52">
             Ver cardápio
           </ButtonLink>
         </div>
