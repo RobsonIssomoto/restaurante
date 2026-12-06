@@ -3,10 +3,11 @@ import { CtaBand, DishCard, Marquee, ReviewCard, Stars } from "@/components/bloc
 import { AnchorNav } from "@/components/anchor-nav";
 import { ButtonLink } from "@/components/button-link";
 import { Carousel } from "@/components/carousel";
+import { Gallery } from "@/components/gallery";
 import { PageTransition } from "@/components/page-transition";
 import { Photo } from "@/components/photo";
 import { Eyebrow, Section } from "@/components/section";
-import { UnitCard } from "@/components/units";
+import { UnitCard, UnitSummary } from "@/components/units";
 import { restaurante } from "@/config/restaurante";
 import { destaques } from "@/content/cardapio";
 import { avaliacoes, chef, comodidades, eventos, galeria, historia, premios } from "@/content/casa";
@@ -28,8 +29,8 @@ export default function Home() {
   return (
     <PageTransition>
       <main>
-        {/* Hero em largura total, como nas referências. */}
-        <section aria-labelledby="hero-titulo" className="relative isolate">
+        {/* Hero em largura total; sobe por baixo do cabeçalho, que fica transparente aqui. */}
+        <section aria-labelledby="hero-titulo" className="relative isolate -mt-18">
           <div className="absolute inset-0 -z-10">
             <Photo
               alt="Salão do restaurante à noite, com mesas postas e luz baixa"
@@ -48,7 +49,12 @@ export default function Home() {
             aria-hidden
             className="absolute inset-0 -z-10 bg-linear-to-r from-black/65 via-black/30 to-transparent"
           />
-          <div className="text-on-dark mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-6 pt-32 pb-20">
+          {/* Sombra no topo para o cabeçalho transparente continuar legível. */}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-black/60 to-transparent"
+          />
+          <div className="text-on-dark mx-auto flex min-h-svh max-w-6xl flex-col justify-end px-6 pt-40 pb-20">
             <p className="text-on-dark mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.25em] uppercase [text-shadow:0_1px_10px_rgb(0_0_0/0.7)]">
               {restaurante.tagline} · desde 2014
             </p>
@@ -85,14 +91,13 @@ export default function Home() {
                 Uma casa para comer bem e ficar mais um pouco
               </h2>
               <p className="text-muted-foreground mt-6 text-xl">{historia.short}</p>
-              <ul className="mt-8 space-y-3">
+              {/* Prêmios em destaque: argumento de confiança logo no começo. */}
+              <ul className="mt-10 grid gap-6 sm:grid-cols-2">
                 {premios.slice(0, 2).map((p) => (
-                  <li key={p.title} className="flex items-baseline gap-4">
-                    <span className="font-display text-primary text-2xl">{p.year}</span>
-                    <span>
-                      {p.title}{" "}
-                      <span className="text-muted-foreground text-base">· {p.source}</span>
-                    </span>
+                  <li key={p.title} className="border-primary border-t-2 pt-4">
+                    <span className="font-display text-primary block text-4xl">{p.year}</span>
+                    <span className="mt-2 block font-semibold">{p.title}</span>
+                    <span className="text-muted-foreground block text-sm">{p.source}</span>
                   </li>
                 ))}
               </ul>
@@ -105,7 +110,7 @@ export default function Home() {
               src="/fotos/cozinha.jpg"
               tone={1}
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="aspect-4/5 rounded-[2rem]"
+              className="reveal aspect-4/5 rounded-[2rem]"
             />
           </div>
         </section>
@@ -132,20 +137,28 @@ export default function Home() {
 
         {modules.chef && (
           <Section id="chef" eyebrow="Chef" title={chef.name} tone="muted">
-            <div className="mt-10 grid items-center gap-12 md:grid-cols-[2fr_3fr] md:gap-20">
+            {/* Foto grande e a frase do chef em destaque (antes era uma seção à parte). */}
+            <div className="mt-10 grid items-center gap-12 md:grid-cols-2 md:gap-20">
               <Photo
                 alt={`Retrato de ${chef.name}`}
                 src="/fotos/chef.jpg"
                 tone={2}
-                className="aspect-3/4 rounded-[2rem]"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="reveal aspect-4/5 rounded-[2rem]"
               />
-              <div>
+              <div className="reveal">
                 <p className="text-primary font-semibold">{chef.role}</p>
+                <blockquote className="font-display mt-6 text-[clamp(1.75rem,3.5vw,2.5rem)] leading-tight">
+                  “{historia.quote.text}”
+                </blockquote>
                 {chef.bio.map((p) => (
-                  <p key={p} className="text-muted-foreground mt-4 text-xl">
+                  <p key={p} className="text-muted-foreground mt-6 text-lg">
                     {p}
                   </p>
                 ))}
+                <Link href="/sobre#chef" className="text-primary mt-8 inline-block font-semibold">
+                  Conhecer o chef →
+                </Link>
               </div>
             </div>
           </Section>
@@ -154,25 +167,16 @@ export default function Home() {
         {modules.galeria && (
           <Section id="galeria" eyebrow="Galeria" title="Ambientes">
             <div className="mt-12">
-              <Carousel label="Fotos dos ambientes" itemClassName="w-[85%] sm:w-[60%] lg:w-[45%]">
-                {galeria.map((g, i) => (
-                  <Photo
-                    key={g.alt}
-                    alt={g.alt}
-                    src={g.src}
-                    tone={i}
-                    className="aspect-3/2 rounded-3xl"
-                  />
-                ))}
-              </Carousel>
+              <Gallery items={galeria} />
             </div>
           </Section>
         )}
 
+        {/* Única seção vinho no meio da página: quebra a sequência de fundos claros. */}
         {modules.avaliacoes && (
-          <Section id="avaliacoes" eyebrow="Avaliações" title="Quem esteve aqui" tone="muted">
+          <Section id="avaliacoes" eyebrow="Avaliações" title="Quem esteve aqui" tone="dark">
             <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
-              <Stars rating={Math.round(google.rating)} />
+              <Stars rating={Math.round(google.rating)} className="text-on-dark-accent" />
               <span>
                 <strong>{google.rating.toFixed(1).replace(".", ",")} no Google</strong> ·{" "}
                 {google.total.toLocaleString("pt-BR")} avaliações
@@ -181,15 +185,17 @@ export default function Home() {
                 href={google.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary font-semibold"
+                className="text-on-dark-accent font-semibold"
               >
-                Ver no Google →
+                Ver todas no Google →
               </a>
             </p>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {avaliacoes.map((r) => (
-                <ReviewCard key={r.author} review={r} />
-              ))}
+            <div className="text-foreground mt-10">
+              <Carousel label="Avaliações" itemClassName="w-[85%] sm:w-[48%] lg:w-[32%]">
+                {avaliacoes.map((r) => (
+                  <ReviewCard key={r.author} review={r} />
+                ))}
+              </Carousel>
             </div>
           </Section>
         )}
@@ -201,7 +207,7 @@ export default function Home() {
                 alt="Mesa comprida posta para um jantar de grupo"
                 src="/fotos/eventos.jpg"
                 tone={3}
-                className="aspect-4/3 rounded-[2rem] md:order-2"
+                className="reveal aspect-4/3 rounded-[2rem] md:order-2"
               />
               <div>
                 <Eyebrow>Eventos</Eyebrow>
@@ -220,25 +226,24 @@ export default function Home() {
           </section>
         )}
 
-        <section aria-label="Citação" className="bg-muted py-20 md:py-28">
-          <figure className="mx-auto max-w-4xl px-6 text-center">
-            <blockquote className="font-display text-[clamp(1.75rem,4vw,3rem)] leading-tight">
-              “{historia.quote.text}”
-            </blockquote>
-            <figcaption className="text-muted-foreground mt-6">{historia.quote.author}</figcaption>
-          </figure>
-        </section>
-
+        {/* Com várias casas, a home mostra só o resumo; os detalhes ficam em /unidades. */}
         <Section
           id="contato"
           eyebrow="Contato"
           title={unidades.length > 1 ? "Nossas casas" : "Onde estamos"}
+          tone="muted"
         >
-          <div className="mt-12 space-y-8">
-            {unidades.map((u) => (
-              <UnitCard key={u.slug} unit={u} />
-            ))}
-          </div>
+          {unidades.length > 1 ? (
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              {unidades.map((u) => (
+                <UnitSummary key={u.slug} unit={u} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-12">
+              <UnitCard unit={unidades[0]} />
+            </div>
+          )}
         </Section>
 
         <CtaBand

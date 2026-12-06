@@ -96,14 +96,14 @@ export function MenuGroupList({
 /** Cartão de prato com foto grande (destaques e carrossel). */
 export function DishCard({ dish, tone = 0 }: { dish: Dish; tone?: number }) {
   return (
-    <article>
+    <article className="group">
       <Photo
         alt={dish.name}
         src={dish.image}
         position={dish.imagePosition}
         tone={tone}
         sizes="(min-width: 1024px) 33vw, 80vw"
-        className="aspect-4/5 rounded-3xl"
+        className="zoom-on-hover aspect-4/5 rounded-3xl"
       />
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <h3 className="text-2xl">{dish.name}</h3>
@@ -116,9 +116,15 @@ export function DishCard({ dish, tone = 0 }: { dish: Dish; tone?: number }) {
   );
 }
 
-export function Stars({ rating }: { rating: number }) {
+export function Stars({
+  rating,
+  className = "text-primary",
+}: {
+  rating: number;
+  className?: string;
+}) {
   return (
-    <span aria-label={`Nota ${rating} de 5`} className="text-primary tracking-widest">
+    <span aria-label={`Nota ${rating} de 5`} className={`tracking-widest ${className}`}>
       {"★".repeat(rating)}
       <span className="text-border">{"★".repeat(5 - rating)}</span>
     </span>

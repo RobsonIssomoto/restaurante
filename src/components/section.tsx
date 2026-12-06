@@ -30,8 +30,12 @@ export function Section({
   return (
     <section id={id} aria-labelledby={`${id}-titulo`} className={`py-20 md:py-32 ${tones[tone]}`}>
       <div className="mx-auto max-w-6xl px-6">
-        <div className={center ? "mx-auto text-center" : ""}>
-          {eyebrow && <Eyebrow center={center}>{eyebrow}</Eyebrow>}
+        <div className={`reveal ${center ? "mx-auto text-center" : ""}`}>
+          {eyebrow && (
+            <Eyebrow center={center} light={tone === "dark"}>
+              {eyebrow}
+            </Eyebrow>
+          )}
           <h2
             id={`${id}-titulo`}
             className={`text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05] ${center ? "mx-auto max-w-[22ch]" : "max-w-[20ch]"}`}
@@ -52,10 +56,19 @@ export function Section({
   );
 }
 
-export function Eyebrow({ children, center = false }: { children: ReactNode; center?: boolean }) {
+export function Eyebrow({
+  children,
+  center = false,
+  light = false,
+}: {
+  children: ReactNode;
+  center?: boolean;
+  /** Sobre fundo escuro. */
+  light?: boolean;
+}) {
   return (
     <p
-      className={`text-primary mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.25em] uppercase ${center ? "justify-center" : ""}`}
+      className={`${light ? "text-on-dark-accent" : "text-primary"} mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.25em] uppercase ${center ? "justify-center" : ""}`}
     >
       {children}
     </p>

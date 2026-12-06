@@ -2,13 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { navLinks, restaurante } from "@/config/restaurante";
 import { buttonBase, buttonVariants } from "./button-link";
+
+// Rolagem da página como "estado externo": no servidor conta como topo.
+const subscribeScroll = (onChange: () => void) => {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+};
+const isScrolled = () => window.scrollY > 40;
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const scrolled = useSyncExternalStore(subscribeScroll, isScrolled, () => false);
+  // Na home, sobre o hero: transparente e com texto claro até rolar.
+  const overlay = pathname === "/" && !scrolled && !open;
 
   // Menu em tela cheia no celular: trava a rolagem do fundo e fecha com Esc.
   useEffect(() => {
@@ -25,7 +35,7 @@ export function Header() {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className="border-border bg-background/90 sticky top-0 z-30 border-b backdrop-blur-md"
+      className={`sticky top-0 z-30 border-b transition-colors duration-300 ${overlay ? "text-on-dark border-transparent bg-transparent" : "border-border bg-background/90 backdrop-blur-md"}`}
     >
       <nav
         aria-label="Principal"
@@ -33,7 +43,9 @@ export function Header() {
       >
         <Link href="/" className="font-display text-2xl leading-none no-underline">
           {restaurante.name}
-          <span className="text-muted-foreground ml-2 hidden font-sans text-xs tracking-[0.25em] uppercase sm:inline">
+          <span
+            className={`${overlay ? "text-on-dark/75" : "text-muted-foreground"} ml-2 hidden font-sans text-xs tracking-[0.25em] uppercase sm:inline`}
+          >
             {restaurante.tagline}
           </span>
         </Link>
@@ -44,7 +56,7 @@ export function Header() {
               <Link
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground text-base no-underline"
+                className={`text-base no-underline ${overlay ? "text-on-dark/85 hover:text-on-dark" : "text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"}`}
               >
                 {link.label}
               </Link>
@@ -61,7 +73,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="border-border rounded-full border px-4 py-2.5 text-sm font-semibold md:hidden"
+            className={`rounded-full border px-4 py-2.5 text-sm font-semibold md:hidden ${overlay ? "border-on-dark/50" : "border-border"}`}
             aria-expanded={open}
             aria-controls="menu-celular"
             onClick={() => setOpen((v) => !v)}

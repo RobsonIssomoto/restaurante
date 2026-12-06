@@ -132,3 +132,39 @@
     display: none;
   }
 }
+
+/*
+ * Surge ao entrar na tela, só com CSS (animation-timeline). Navegador sem suporte
+ * ou com movimento reduzido mostra o conteúdo direto, sem animação.
+ */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: surge linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+/* Zoom leve na foto ao passar o mouse (no elemento com a classe "group"). */
+@utility zoom-on-hover {
+  & img {
+    transition: scale 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :where(.group):hover & img {
+    scale: 1.05;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & img {
+      transition: none;
+    }
+  }
+}
