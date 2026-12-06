@@ -48,8 +48,9 @@ export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boole
 
   return (
     <article
+      id={unit.slug}
       aria-labelledby={`unidade-${unit.slug}`}
-      className="bg-card border-border grid gap-8 rounded-3xl border p-6 md:grid-cols-2 md:p-10"
+      className="bg-card border-border grid scroll-mt-28 gap-8 rounded-3xl border p-6 md:grid-cols-2 md:p-10"
     >
       <div>
         <h3 id={`unidade-${unit.slug}`} className="text-3xl">
@@ -140,7 +141,7 @@ export function UnitSummary({ unit }: { unit: Unit }) {
       <div className="mt-auto">
         <UnitButtons unit={unit} />
         <Link
-          href={`/unidades#unidade-${unit.slug}`}
+          href={`/unidades#${unit.slug}`}
           className="text-primary mt-5 inline-block font-semibold"
         >
           Horários, mapa e estrutura →
