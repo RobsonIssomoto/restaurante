@@ -12,8 +12,7 @@ import { destaques } from "@/content/cardapio";
 import { avaliacoes, chef, comodidades, eventos, galeria, historia, premios } from "@/content/casa";
 import { unidades } from "@/content/unidades";
 
-const { modules } = restaurante;
-const nota = avaliacoes.reduce((s, r) => s + r.rating, 0) / avaliacoes.length;
+const { modules, google } = restaurante;
 
 const anchors = [
   { href: "#restaurante", label: "O restaurante" },
@@ -172,12 +171,20 @@ export default function Home() {
 
         {modules.avaliacoes && (
           <Section id="avaliacoes" eyebrow="Avaliações" title="Quem esteve aqui" tone="muted">
-            <p className="mt-4 flex items-center gap-3 text-lg">
-              <Stars rating={Math.round(nota)} />
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
+              <Stars rating={Math.round(google.rating)} />
               <span>
-                <strong>{nota.toFixed(1).replace(".", ",")}</strong> de média · {avaliacoes.length}{" "}
-                avaliações de exemplo
+                <strong>{google.rating.toFixed(1).replace(".", ",")} no Google</strong> ·{" "}
+                {google.total.toLocaleString("pt-BR")} avaliações
               </span>
+              <a
+                href={google.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary font-semibold"
+              >
+                Ver no Google →
+              </a>
             </p>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {avaliacoes.map((r) => (

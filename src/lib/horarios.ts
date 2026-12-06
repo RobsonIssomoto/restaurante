@@ -64,6 +64,43 @@ export function groupHours(hours: Shift[]): HoursRow[] {
   return rows.map((r) => ({ days: dayRange(r.days), hours: r.hours }));
 }
 
+export type OpenStatus =
+  { open: true; closesAt: string; soon: boolean } | { open: false; opensAt: string | null };
+
+/** Minutos antes do fechamento em que o selo vira "fecha em breve". */
+const SOON_MIN = 60;
+
+/**
+ * Situação da casa num dia e minuto (horário local do restaurante).
+ * Considera turnos que passam da meia-noite, vindos do dia anterior.
+ */
+export function openStatus(hours: Shift[], day: Weekday, minutes: number): OpenStatus {
+  const yesterday = ((day + 6) % 7) as Weekday;
+  const current =
+    hours.find(
+      (s) => s.days.includes(day) && toMinutes(s.open) <= minutes && minutes < closeMinutes(s),
+    ) ?? hours.find((s) => s.days.includes(yesterday) && minutes + 24 * 60 < closeMinutes(s));
+  if (current) {
+    const close = closeMinutes(current);
+    const now =
+      current.days.includes(day) && toMinutes(current.open) <= minutes
+        ? minutes
+        : minutes + 24 * 60;
+    return { open: true, closesAt: formatTime(current.close), soon: close - now <= SOON_MIN };
+  }
+  for (let offset = 0; offset < 8; offset++) {
+    const d = ((day + offset) % 7) as Weekday;
+    const next = hours
+      .filter((s) => s.days.includes(d) && (offset > 0 || toMinutes(s.open) > minutes))
+      .sort((a, b) => toMinutes(a.open) - toMinutes(b.open))[0];
+    if (next) {
+      const when = offset === 0 ? "hoje" : offset === 1 ? "amanhã" : dayLong[d];
+      return { open: false, opensAt: `${when} às ${formatTime(next.open)}` };
+    }
+  }
+  return { open: false, opensAt: null };
+}
+
 /** "2026-12-11" vira o dia da semana (5 = sexta), sem fuso. */
 export function weekdayOf(isoDate: string): Weekday {
   const [y, m, d] = isoDate.split("-").map(Number);

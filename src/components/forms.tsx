@@ -218,9 +218,16 @@ export function ReservationForm() {
               Abrimos o WhatsApp com sua reserva pronta. É só enviar a mensagem para confirmar.
             </p>
           )}
-          <p className="text-muted-foreground text-sm">
-            A reserva é confirmada pela equipe no WhatsApp da unidade.
-          </p>
+          <ul aria-label="Antes de reservar" className="text-muted-foreground space-y-1.5 text-sm">
+            {restaurante.reservas.avisos.map((aviso) => (
+              <li key={aviso} className="flex gap-2">
+                <span aria-hidden className="text-primary">
+                  ✦
+                </span>
+                {aviso}
+              </li>
+            ))}
+          </ul>
         </>
       )}
     </form>

@@ -2,6 +2,7 @@ import type { Unit } from "@/content/unidades";
 import { groupHours } from "@/lib/horarios";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ButtonLink } from "./button-link";
+import { OpenNow } from "./open-now";
 
 /** Google Maps Embed sem chave de API (gratuito). */
 export function MapEmbed({ query, title }: { query: string; title: string }) {
@@ -55,6 +56,7 @@ export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boole
           {unit.name}
         </h3>
         <address className="text-muted-foreground mt-2 not-italic">{fullAddress}</address>
+        <OpenNow hours={unit.hours} className="mt-4" />
 
         <h4 className="mt-6 mb-2 text-sm font-semibold tracking-[0.2em] uppercase">Horários</h4>
         <HoursList unit={unit} />

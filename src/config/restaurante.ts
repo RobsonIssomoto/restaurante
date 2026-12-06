@@ -4,8 +4,10 @@ export const restaurante = {
   name: "Alecrim",
   tagline: "Cozinha & Bar",
   description:
-    "Cozinha de fogo, massas frescas e um bar de drinques autorais. Reserve sua mesa em poucos toques.",
+    "Massa feita todo dia, carnes na brasa de lenha e drinques autorais, em duas casas em Atibaia.",
   url: "https://restaurante-demo.vercel.app",
+  // Fuso das unidades: usado no selo "Aberto agora", qualquer que seja o fuso do visitante.
+  timeZone: "America/Sao_Paulo",
   // WhatsApp geral (botão flutuante). Cada unidade tem o seu, usado nas reservas.
   whatsapp: "(11) 90000-0000",
   whatsappMessage: "Olá! Vim pelo site do Alecrim e gostaria de uma informação.",
@@ -30,6 +32,19 @@ export const restaurante = {
     intervaloMin: 30,
     // Último horário aceito antes do fechamento, em minutos.
     antecedenciaFechamentoMin: 60,
+    // Avisos curtos abaixo do botão de reserva.
+    avisos: [
+      "A mesa só fica garantida depois que a equipe confirmar pelo WhatsApp.",
+      "Seguramos a mesa por até 15 minutos após o horário reservado.",
+      "Não cobramos taxa para reservar.",
+      "Para cancelar ou mudar o horário, responda a mesma conversa no WhatsApp.",
+    ],
+  },
+  // Nota no Google (exemplo na fase 1; na fase 2 vem da Places API).
+  google: {
+    rating: 4.8,
+    total: 1250,
+    url: "https://www.google.com/maps",
   },
 } as const;
 
