@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Unit } from "@/content/unidades";
 import { groupHours } from "@/lib/horarios";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -44,7 +45,6 @@ export function HoursText({ hours }: { hours: string }) {
 
 export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boolean }) {
   const fullAddress = `${unit.address}, ${unit.neighborhood}, ${unit.city}`;
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(unit.mapQuery)}`;
 
   return (
     <article
@@ -88,23 +88,64 @@ export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boole
           </a>
         </p>
 
-        {/* Mesma largura lado a lado; sem espaço, cada um ocupa a linha inteira. */}
-        <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href="/reservas" className="flex-1 basis-56 px-5 whitespace-nowrap">
-            Reservar nesta unidade
-          </ButtonLink>
-          <ButtonLink
-            href={mapsUrl}
-            variant="outline"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 basis-56 px-5 whitespace-nowrap"
-          >
-            Ver no Google Maps
-          </ButtonLink>
-        </div>
+        <UnitButtons unit={unit} />
       </div>
       {showMap && <MapEmbed query={unit.mapQuery} title={`Mapa: ${unit.name}`} />}
+    </article>
+  );
+}
+
+const mapsUrlOf = (unit: Unit) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(unit.mapQuery)}`;
+
+/** Reservar e Google Maps: mesma largura lado a lado; sem espaço, cada um ocupa a linha. */
+function UnitButtons({ unit }: { unit: Unit }) {
+  return (
+    <div className="mt-6 flex flex-wrap gap-3">
+      <ButtonLink href="/reservas" className="flex-1 basis-56 px-5 whitespace-nowrap">
+        Reservar nesta unidade
+      </ButtonLink>
+      <ButtonLink
+        href={mapsUrlOf(unit)}
+        variant="outline"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex-1 basis-56 px-5 whitespace-nowrap"
+      >
+        Ver no Google Maps
+      </ButtonLink>
+    </div>
+  );
+}
+
+/** Versão curta para a home: o essencial e um link para os detalhes em /unidades. */
+export function UnitSummary({ unit }: { unit: Unit }) {
+  return (
+    <article
+      aria-labelledby={`resumo-${unit.slug}`}
+      className="bg-card border-border reveal flex flex-col rounded-3xl border p-6 md:p-8"
+    >
+      <h3 id={`resumo-${unit.slug}`} className="text-3xl">
+        {unit.name}
+      </h3>
+      <address className="text-muted-foreground mt-2 not-italic">
+        {unit.address}, {unit.neighborhood}
+      </address>
+      <OpenNow hours={unit.hours} className="mt-4 self-start" />
+      <p className="mt-4 text-base">
+        <a href={`tel:${unit.phone.replace(/\D/g, "")}`} className="font-semibold">
+          {unit.phone}
+        </a>
+      </p>
+      <div className="mt-auto">
+        <UnitButtons unit={unit} />
+        <Link
+          href={`/unidades#unidade-${unit.slug}`}
+          className="text-primary mt-5 inline-block font-semibold"
+        >
+          Horários, mapa e estrutura →
+        </Link>
+      </div>
     </article>
   );
 }

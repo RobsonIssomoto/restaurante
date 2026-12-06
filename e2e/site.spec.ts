@@ -17,6 +17,17 @@ for (const p of paginas) {
   });
 }
 
+test("galeria amplia a foto, avança e fecha com Esc", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Ampliar foto: Salão principal/ }).click();
+  const foto = page.getByRole("dialog", { name: "Foto ampliada" });
+  await expect(foto).toContainText("1 de 6");
+  await page.getByRole("button", { name: "Próxima foto" }).click();
+  await expect(foto).toContainText("2 de 6");
+  await page.keyboard.press("Escape");
+  await expect(foto).toBeHidden();
+});
+
 test("página inexistente mostra o 404", async ({ page }) => {
   const res = await page.goto("/nao-existe");
   expect(res?.status()).toBe(404);
