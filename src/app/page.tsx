@@ -12,6 +12,7 @@ import { restaurante } from "@/config/restaurante";
 import { destaques } from "@/content/cardapio";
 import { avaliacoes, chef, comodidades, eventos, galeria, historia, premios } from "@/content/casa";
 import { unidades } from "@/content/unidades";
+import { restaurantJsonLd } from "@/lib/seo";
 
 const { modules, google } = restaurante;
 
@@ -29,6 +30,13 @@ export default function Home() {
   return (
     <PageTransition>
       <main>
+        {/* Dados para o Google (endereço, horários, cardápio e reserva). */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(restaurantJsonLd(unidades)).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Hero em largura total; sobe por baixo do cabeçalho, que fica transparente aqui. */}
         <section aria-labelledby="hero-titulo" className="relative isolate -mt-18">
           <div className="absolute inset-0 -z-10">
