@@ -5,7 +5,7 @@ export const restaurante = {
   tagline: "Cozinha & Bar",
   description:
     "Massa feita todo dia, carnes na brasa de lenha e drinques autorais, em duas casas em Atibaia.",
-  url: "https://restaurante-demo.vercel.app",
+  url: "https://restaurante-livid-one.vercel.app",
   // Usados nos dados para o Google (JSON-LD).
   cuisine: ["Italiana", "Brasileira"],
   priceRange: "$$",
