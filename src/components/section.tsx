@@ -55,9 +55,8 @@ export function Section({
 export function Eyebrow({ children, center = false }: { children: ReactNode; center?: boolean }) {
   return (
     <p
-      className={`text-primary mb-5 flex items-center gap-3 text-sm font-semibold tracking-[0.25em] uppercase ${center ? "justify-center" : ""}`}
+      className={`text-primary mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.25em] uppercase ${center ? "justify-center" : ""}`}
     >
-      <span aria-hidden className="h-px w-8 bg-current" />
       {children}
     </p>
   );

@@ -16,7 +16,7 @@ export default function ReservasPage() {
       <main className="mx-auto grid max-w-6xl gap-16 px-6 py-20 md:grid-cols-[3fr_2fr] md:py-28">
         <div>
           <Eyebrow>Reservas</Eyebrow>
-          <h1 className="text-[clamp(3rem,7vw,5rem)] leading-[0.95]">Reserve sua mesa</h1>
+          <h1 className="text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1]">Reserve sua mesa</h1>
           <p className="text-muted-foreground mt-6 mb-12 max-w-[50ch] text-xl">
             Só aparecem os horários em que a casa está aberta. Ao enviar, abrimos o WhatsApp com a
             reserva pronta para confirmar.

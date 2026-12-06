@@ -51,12 +51,11 @@ export default function Home() {
           />
           <div className="text-on-dark mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-6 pt-32 pb-20">
             <p className="text-on-dark mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.25em] uppercase [text-shadow:0_1px_10px_rgb(0_0_0/0.7)]">
-              <span aria-hidden className="bg-on-dark-accent h-px w-10" />
               {restaurante.tagline} · desde 2014
             </p>
             <h1
               id="hero-titulo"
-              className="max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] leading-[0.95]"
+              className="max-w-[14ch] text-[clamp(2.75rem,6.5vw,5.25rem)] leading-[1]"
             >
               {historia.title}
             </h1>

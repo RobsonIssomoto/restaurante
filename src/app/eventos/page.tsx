@@ -18,10 +18,10 @@ export default function EventosPage() {
   return (
     <PageTransition>
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:gap-20 md:py-28">
+        <section className="mx-auto grid max-w-6xl items-start gap-12 px-6 py-20 md:grid-cols-2 md:gap-20 md:py-28">
           <div>
             <Eyebrow>Eventos</Eyebrow>
-            <h1 className="text-[clamp(3rem,7vw,5rem)] leading-[0.95]">{eventos.title}</h1>
+            <h1 className="text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1]">{eventos.title}</h1>
             <p className="text-muted-foreground mt-6 text-xl">{eventos.intro}</p>
             <ul className="mt-8 space-y-3">
               {eventos.features.map((f) => (

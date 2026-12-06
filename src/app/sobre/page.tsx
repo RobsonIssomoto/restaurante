@@ -17,7 +17,7 @@ export default function SobrePage() {
       <main>
         <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <Eyebrow>Sobre</Eyebrow>
-          <h1 className="max-w-[16ch] text-[clamp(3rem,7vw,5.5rem)] leading-[0.95]">
+          <h1 className="max-w-[16ch] text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1]">
             {historia.title}
           </h1>
           <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-20">

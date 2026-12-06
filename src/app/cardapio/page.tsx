@@ -18,7 +18,7 @@ export default function CardapioPage() {
       <main>
         <header className="mx-auto max-w-6xl px-6 pt-20 pb-12 md:pt-28">
           <Eyebrow>Cardápio</Eyebrow>
-          <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.95]">
+          <h1 className="text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1]">
             O que sai da nossa cozinha
           </h1>
           <p className="text-muted-foreground mt-6 max-w-[56ch] text-xl">
