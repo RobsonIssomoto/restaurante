@@ -62,14 +62,14 @@ export function DietIcon({
 }
 
 /** Ícones de um prato, com o nome do selo para leitores de tela e ao passar o mouse. */
-export function DietIcons({ badges }: { badges?: Badge[] }) {
+export function DietIcons({ badges, className = "" }: { badges?: Badge[]; className?: string }) {
   const list = iconBadges.filter((b) => badges?.includes(b));
   if (!list.length) return null;
   return (
-    <ul className="flex items-center gap-2" aria-label="Selos">
+    <ul className={`flex items-center gap-1.5 ${className}`} aria-label="Selos">
       {list.map((b) => (
         <li key={b} title={badgeLabels[b]}>
-          <DietIcon badge={b} />
+          <DietIcon badge={b} className="size-4" />
           <span className="sr-only">{badgeLabels[b]}</span>
         </li>
       ))}

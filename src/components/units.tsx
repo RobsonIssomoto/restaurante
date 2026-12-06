@@ -32,7 +32,6 @@ export function HoursList({ unit }: { unit: Unit }) {
 export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boolean }) {
   const fullAddress = `${unit.address}, ${unit.neighborhood}, ${unit.city}`;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(unit.mapQuery)}`;
-  const wazeUrl = `https://waze.com/ul?q=${encodeURIComponent(unit.mapQuery)}&navigate=yes`;
 
   return (
     <article
@@ -72,13 +71,19 @@ export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boole
           </a>
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href="/reservas">Reservar nesta unidade</ButtonLink>
-          <ButtonLink href={mapsUrl} variant="outline" target="_blank" rel="noopener noreferrer">
-            Google Maps
+        {/* Duas colunas iguais: os botões ficam do mesmo tamanho. */}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <ButtonLink href="/reservas" className="px-5">
+            Reservar nesta unidade
           </ButtonLink>
-          <ButtonLink href={wazeUrl} variant="outline" target="_blank" rel="noopener noreferrer">
-            Waze
+          <ButtonLink
+            href={mapsUrl}
+            variant="outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5"
+          >
+            Ver no Google Maps
           </ButtonLink>
         </div>
       </div>

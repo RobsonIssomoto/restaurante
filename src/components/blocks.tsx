@@ -28,7 +28,6 @@ export function MenuItem({
     <article className={`border-border border-b ${dish.description ? "py-5" : "py-3"}`}>
       <div className="flex items-baseline gap-3">
         <Heading className="font-display text-xl">{dish.name}</Heading>
-        <DietIcons badges={dish.badges} />
         <span aria-hidden className="border-border mb-1 min-w-4 flex-1 border-b border-dotted" />
         {prices.map((p, i) => (
           <p
@@ -43,6 +42,7 @@ export function MenuItem({
       {dish.description && (
         <p className="text-muted-foreground mt-1 max-w-[60ch] text-base">{dish.description}</p>
       )}
+      <DietIcons badges={dish.badges} className="mt-2" />
     </article>
   );
 }

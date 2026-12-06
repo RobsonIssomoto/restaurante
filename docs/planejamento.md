@@ -58,7 +58,7 @@ Páginas:
 - **Unidades:** um card por unidade, pensado para as duas do Inês:
   - endereço, horários padronizados e telefone;
   - capacidade, estacionamento e acessibilidade;
-  - mapa embutido (Google Maps Embed, sem custo) e botões "Como chegar" (Maps e Waze).
+  - mapa embutido (Google Maps Embed, sem custo) e botão "Ver no Google Maps".
 - **Reservas:** formulário com unidade, data, horário e número de pessoas. Na fase 1 ele envia uma mensagem pronta pelo WhatsApp. Grupos grandes ou eventos levam a um fluxo separado, "Eventos e grupos", com mais campos.
 - **Sobre:** história, chef e prêmios. Segue a referência do Banana Verde.
 - Header com "Reservar" fixo e WhatsApp flutuante, que já existe no estúdio e reaproveito.

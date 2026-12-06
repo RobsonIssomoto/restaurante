@@ -8,7 +8,7 @@
 | RF02 | Sub-navegação por âncoras na home (Restaurante, Cardápio, Galeria, Eventos, Contato).                                                                                                                     |
 | RF03 | Cardápio em página própria: categorias com âncoras (destaca a atual), subcategorias, lista em texto (duas colunas quando longa), carrossel só com os destaques e preços em colunas (ex.: taça e garrafa). |
 | RF04 | Ícones de dieta com legenda: vegetariano e vegano (verde) e sem glúten (grafite).                                                                                                                         |
-| RF05 | Uma ou várias unidades, cada uma com endereço, telefone, horários, comodidades, mapa embutido e botões Google Maps e Waze.                                                                                |
+| RF05 | Uma ou várias unidades, cada uma com endereço, telefone, horários, comodidades, mapa embutido e botões de reservar e ver no Google Maps.                                                                  |
 | RF06 | Horários exibidos de forma padronizada, agrupando dias iguais ("Ter a Sex · 12h às 15h").                                                                                                                 |
 | RF07 | Reserva por formulário: unidade, data, horário, pessoas, nome e observações.                                                                                                                              |
 | RF08 | Os horários oferecidos na reserva respeitam o funcionamento da unidade no dia escolhido.                                                                                                                  |

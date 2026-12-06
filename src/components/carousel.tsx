@@ -51,7 +51,7 @@ export function Carousel({
   }
 
   const arrow =
-    "bg-background/90 text-foreground absolute top-[40%] z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full shadow-lg backdrop-blur transition hover:bg-white disabled:pointer-events-none disabled:opacity-0";
+    "bg-background/90 text-foreground absolute top-[40%] z-10 hidden size-11 -translate-y-1/2 md:grid place-items-center rounded-full shadow-lg backdrop-blur transition hover:bg-white disabled:pointer-events-none disabled:opacity-0";
 
   return (
     <div className="relative">
