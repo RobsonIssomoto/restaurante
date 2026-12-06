@@ -2,6 +2,7 @@ import Link from "next/link";
 import { navLinks, restaurante } from "@/config/restaurante";
 import { unidades } from "@/content/unidades";
 import { groupHours } from "@/lib/horarios";
+import { DeliveryLinks } from "./delivery-links";
 import { SocialLinks } from "./social-icons";
 import { HoursText } from "./units";
 
@@ -15,6 +16,7 @@ export function Footer() {
           </Link>
           <p className="mt-3 max-w-[30ch]">{restaurante.description}</p>
           <SocialLinks className="mt-6" />
+          <DeliveryLinks tone="dark" className="mt-6" />
         </div>
 
         <nav aria-label="Rodapé">

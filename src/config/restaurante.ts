@@ -6,6 +6,9 @@ export const restaurante = {
   description:
     "Massa feita todo dia, carnes na brasa de lenha e drinques autorais, em duas casas em Atibaia.",
   url: "https://restaurante-demo.vercel.app",
+  // Usados nos dados para o Google (JSON-LD).
+  cuisine: ["Italiana", "Brasileira"],
+  priceRange: "$$",
   // Fuso das unidades: usado no selo "Aberto agora", qualquer que seja o fuso do visitante.
   timeZone: "America/Sao_Paulo",
   // WhatsApp geral (botão flutuante). Cada unidade tem o seu, usado nas reservas.
@@ -24,7 +27,13 @@ export const restaurante = {
     eventos: true,
     avaliacoes: true,
     galeria: true,
+    delivery: true,
   },
+  // Apps de delivery (rodapé e cardápio). Deixe só os que o cliente usa.
+  delivery: [
+    { label: "iFood", url: "https://www.ifood.com.br/" },
+    { label: "99Food", url: "https://99app.com/food/" },
+  ],
   reservas: {
     // Acima disso, a reserva vira pedido de evento/grupo.
     maxPessoas: 10,
