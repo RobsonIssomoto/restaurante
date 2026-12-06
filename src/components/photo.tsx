@@ -37,7 +37,9 @@ export function Photo({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          // Next 16: "priority" foi descontinuado; foto principal carrega já e com prioridade.
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="object-cover"
           style={position ? { objectPosition: position } : undefined}
         />
