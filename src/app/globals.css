@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/*
+ * Camada 1: primitivos. Para outro cliente, troque estes valores (e as fontes no layout).
+ * Camada 2: semânticos. Os componentes usam só estes. Tabela em docs/03-design-system.md.
+ */
+:root {
+  --creme: #f8f3ea;
+  --areia: #efe6d6;
+  --areia-escura: #e2d6c3;
+  --grafite: #2a2420;
+  --cinza: #6b6159;
+  --terracota: #b04f27;
+  --terracota-escura: #8f3d1b;
+  --terracota-clara: #f4c4a6;
+  --oliva: #5d6b3a;
+  --folha: #2f7d32;
+  --vinho: #4a1a24;
+  --vinho-claro: #6b2a37;
+  --branco: #ffffff;
+  --whatsapp: #25d366;
+  --whatsapp-escuro: #1ebe5b;
+  --erro: #b42318;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--creme);
+  --color-foreground: var(--grafite);
+  --color-card: var(--branco);
+  --color-muted: var(--areia);
+  --color-muted-foreground: var(--cinza);
+  --color-border: var(--areia-escura);
+  --color-primary: var(--terracota);
+  --color-primary-hover: var(--terracota-escura);
+  --color-primary-foreground: var(--branco);
+  --color-accent: var(--oliva);
+  /* Verde dos ícones vegetariano e vegano. */
+  --color-leaf: var(--folha);
+  --color-wine: var(--vinho);
+  --color-wine-soft: var(--vinho-claro);
+  --color-on-dark: var(--creme);
+  --color-on-dark-accent: var(--terracota-clara);
+  --color-ring: var(--terracota);
+  /* Verde oficial do WhatsApp: só no ícone e no botão flutuante. */
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-escuro);
+  --color-destructive: var(--erro);
+
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-lg leading-relaxed antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-tight font-medium;
+  }
+  :focus-visible {
+    @apply outline-ring outline-3 outline-offset-3;
+  }
+  section[id] {
+    scroll-margin-top: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Troca de página (PageTransition): a antiga some subindo, a nova entra de baixo. */
+::view-transition-old(.pagina) {
+  animation: 160ms ease-in both pagina-sai;
+}
+::view-transition-new(.pagina) {
+  animation: 260ms ease-out 100ms both pagina-entra;
+}
+::view-transition-group(site-header),
+::view-transition-group(whatsapp-float) {
+  animation: none;
+  z-index: 100;
+}
+
+@keyframes pagina-sai {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@keyframes pagina-entra {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.pagina),
+  ::view-transition-new(.pagina) {
+    animation: none;
+  }
+}
+
+/* Letreiro rolando: o conteúdo vem duplicado, então -50% fecha o ciclo sem emenda. */
+@utility marquee {
+  animation: marquee 45s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Carrossel: rolagem com encaixe, sem barra visível. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

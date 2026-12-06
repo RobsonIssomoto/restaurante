@@ -1,0 +1,238 @@
+import Link from "next/link";
+import { CtaBand, DishCard, Marquee, ReviewCard, Stars } from "@/components/blocks";
+import { AnchorNav } from "@/components/anchor-nav";
+import { ButtonLink } from "@/components/button-link";
+import { Carousel } from "@/components/carousel";
+import { PageTransition } from "@/components/page-transition";
+import { Photo } from "@/components/photo";
+import { Eyebrow, Section } from "@/components/section";
+import { UnitCard } from "@/components/units";
+import { restaurante } from "@/config/restaurante";
+import { destaques } from "@/content/cardapio";
+import { avaliacoes, chef, comodidades, eventos, galeria, historia, premios } from "@/content/casa";
+import { unidades } from "@/content/unidades";
+
+const { modules } = restaurante;
+const nota = avaliacoes.reduce((s, r) => s + r.rating, 0) / avaliacoes.length;
+
+const anchors = [
+  { href: "#restaurante", label: "O restaurante" },
+  { href: "#cardapio", label: "Cardápio" },
+  ...(modules.chef ? [{ href: "#chef", label: "Chef" }] : []),
+  ...(modules.galeria ? [{ href: "#galeria", label: "Galeria" }] : []),
+  ...(modules.avaliacoes ? [{ href: "#avaliacoes", label: "Avaliações" }] : []),
+  ...(modules.eventos ? [{ href: "#eventos", label: "Eventos" }] : []),
+  { href: "#contato", label: "Contato" },
+];
+
+export default function Home() {
+  return (
+    <PageTransition>
+      <main>
+        {/* Hero em largura total, como nas referências. */}
+        <section aria-labelledby="hero-titulo" className="relative isolate">
+          <div className="absolute inset-0 -z-10">
+            <Photo
+              alt="Salão do restaurante à noite, com mesas postas e luz baixa"
+              src="/fotos/hero.jpg"
+              priority
+              className="h-full w-full"
+              tone={0}
+            />
+          </div>
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/45 to-black/15"
+          />
+          <div className="text-on-dark mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-6 pt-32 pb-20">
+            <p className="text-on-dark-accent mb-5 text-sm font-semibold tracking-[0.3em] uppercase [text-shadow:0_1px_8px_rgb(0_0_0/0.5)]">
+              {restaurante.tagline} · desde 2014
+            </p>
+            <h1
+              id="hero-titulo"
+              className="max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] leading-[0.95]"
+            >
+              {historia.title}
+            </h1>
+            <p className="text-on-dark/85 mt-6 max-w-[46ch] text-xl">{restaurante.description}</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <ButtonLink href="/reservas" variant="light">
+                Reservar mesa
+              </ButtonLink>
+              <ButtonLink href="/cardapio" variant="outline-light">
+                Ver cardápio
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+
+        <AnchorNav label="Nesta página" links={anchors} />
+
+        {/* O restaurante */}
+        <section id="restaurante" aria-labelledby="restaurante-titulo" className="py-20 md:py-32">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:gap-20">
+            <div>
+              <Eyebrow>O restaurante</Eyebrow>
+              <h2
+                id="restaurante-titulo"
+                className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05]"
+              >
+                Uma casa para comer bem e ficar mais um pouco
+              </h2>
+              <p className="text-muted-foreground mt-6 text-xl">{historia.short}</p>
+              <ul className="mt-8 space-y-3">
+                {premios.slice(0, 2).map((p) => (
+                  <li key={p.title} className="flex items-baseline gap-4">
+                    <span className="font-display text-primary text-2xl">{p.year}</span>
+                    <span>
+                      {p.title}{" "}
+                      <span className="text-muted-foreground text-base">· {p.source}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/sobre" className="text-primary mt-8 inline-block font-semibold">
+                Nossa história →
+              </Link>
+            </div>
+            <Photo
+              alt="Cozinha aberta com chefs finalizando pratos"
+              src="/fotos/cozinha.jpg"
+              tone={1}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="aspect-4/5 rounded-[2rem]"
+            />
+          </div>
+        </section>
+
+        <Marquee label="Destaques da casa" items={comodidades} />
+
+        <Section
+          id="cardapio"
+          eyebrow="Cardápio"
+          title="Os pratos que fazem a casa"
+          intro="Uma seleção do nosso cardápio, que muda com a estação."
+        >
+          <div className="mt-12">
+            <Carousel label="Pratos em destaque">
+              {destaques.map((d, i) => (
+                <DishCard key={d.name} dish={d} tone={i} />
+              ))}
+            </Carousel>
+          </div>
+          <ButtonLink href="/cardapio" className="mt-10">
+            Ver cardápio completo
+          </ButtonLink>
+        </Section>
+
+        {modules.chef && (
+          <Section id="chef" eyebrow="Chef" title={chef.name} tone="muted">
+            <div className="mt-10 grid items-center gap-12 md:grid-cols-[2fr_3fr] md:gap-20">
+              <Photo
+                alt={`Retrato de ${chef.name}`}
+                src="/fotos/chef.jpg"
+                tone={2}
+                className="aspect-3/4 rounded-[2rem]"
+              />
+              <div>
+                <p className="text-primary font-semibold">{chef.role}</p>
+                {chef.bio.map((p) => (
+                  <p key={p} className="text-muted-foreground mt-4 text-xl">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Section>
+        )}
+
+        {modules.galeria && (
+          <Section id="galeria" eyebrow="Galeria" title="Ambientes">
+            <div className="mt-12">
+              <Carousel label="Fotos dos ambientes" itemClassName="w-[85%] sm:w-[60%] lg:w-[45%]">
+                {galeria.map((g, i) => (
+                  <Photo
+                    key={g.alt}
+                    alt={g.alt}
+                    src={g.src}
+                    tone={i}
+                    className="aspect-3/2 rounded-3xl"
+                  />
+                ))}
+              </Carousel>
+            </div>
+          </Section>
+        )}
+
+        {modules.avaliacoes && (
+          <Section id="avaliacoes" eyebrow="Avaliações" title="Quem esteve aqui" tone="muted">
+            <p className="mt-4 flex items-center gap-3 text-lg">
+              <Stars rating={Math.round(nota)} />
+              <span>
+                <strong>{nota.toFixed(1).replace(".", ",")}</strong> de média · {avaliacoes.length}{" "}
+                avaliações de exemplo
+              </span>
+            </p>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {avaliacoes.map((r) => (
+                <ReviewCard key={r.author} review={r} />
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {modules.eventos && (
+          <section id="eventos" aria-labelledby="eventos-titulo" className="py-20 md:py-32">
+            <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:gap-20">
+              <Photo
+                alt="Mesa comprida posta para um jantar de grupo"
+                src="/fotos/eventos.jpg"
+                tone={3}
+                className="aspect-4/3 rounded-[2rem] md:order-2"
+              />
+              <div>
+                <Eyebrow>Eventos</Eyebrow>
+                <h2
+                  id="eventos-titulo"
+                  className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05]"
+                >
+                  {eventos.title}
+                </h2>
+                <p className="text-muted-foreground mt-6 text-xl">{eventos.intro}</p>
+                <ButtonLink href="/eventos" className="mt-8">
+                  Conhecer o salão
+                </ButtonLink>
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section aria-label="Citação" className="bg-muted py-20 md:py-28">
+          <figure className="mx-auto max-w-4xl px-6 text-center">
+            <blockquote className="font-display text-[clamp(1.75rem,4vw,3rem)] leading-tight">
+              “{historia.quote.text}”
+            </blockquote>
+            <figcaption className="text-muted-foreground mt-6">{historia.quote.author}</figcaption>
+          </figure>
+        </section>
+
+        <Section
+          id="contato"
+          eyebrow="Contato"
+          title={unidades.length > 1 ? "Nossas casas" : "Onde estamos"}
+        >
+          <div className="mt-12 space-y-8">
+            {unidades.map((u) => (
+              <UnitCard key={u.slug} unit={u} />
+            ))}
+          </div>
+        </Section>
+
+        <CtaBand
+          title="Sua mesa está esperando"
+          text="Reserve em menos de um minuto e confirme pelo WhatsApp."
+        />
+      </main>
+    </PageTransition>
+  );
+}
