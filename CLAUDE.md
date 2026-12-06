@@ -20,7 +20,7 @@ Template **genérico** de site para restaurantes (primeiro nicho do estúdio web
 Conventional Commits em pt-BR, no imperativo, **sem** a linha `Co-Authored-By`.
 Tipos: `feat:` · `fix:` · `docs:` · `style:` · `refactor:` · `test:` · `chore:` · `ci:`.
 
-Além do título, um corpo com **tópicos curtos e objetivos** do que mudou:
+Além do título, um corpo com **4 a 6 tópicos curtos e objetivos** do que mudou. Muitas alterações ou muitos arquivos: **dividir em vários commits** por assunto (docs, lib, conteúdo, componentes/páginas, testes).
 
 ```
 feat: adiciona página de cardápio
