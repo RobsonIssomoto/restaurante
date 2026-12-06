@@ -3,6 +3,7 @@ import { navLinks, restaurante } from "@/config/restaurante";
 import { unidades } from "@/content/unidades";
 import { groupHours } from "@/lib/horarios";
 import { SocialLinks } from "./social-icons";
+import { HoursText } from "./units";
 
 export function Footer() {
   return (
@@ -44,7 +45,7 @@ export function Footer() {
             <ul className="mt-3 space-y-1 text-sm">
               {groupHours(u.hours).map((row) => (
                 <li key={row.days}>
-                  <span className="text-on-dark">{row.days}:</span> {row.hours}
+                  <span className="text-on-dark">{row.days}:</span> <HoursText hours={row.hours} />
                 </li>
               ))}
             </ul>

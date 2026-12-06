@@ -21,12 +21,24 @@ export function HoursList({ unit }: { unit: Unit }) {
     <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-base">
       {groupHours(unit.hours).map((row) => (
         <div key={row.days} className="contents">
-          <dt className="font-semibold">{row.days}</dt>
-          <dd className={row.hours === "Fechado" ? "text-muted-foreground" : ""}>{row.hours}</dd>
+          <dt className="font-semibold whitespace-nowrap">{row.days}</dt>
+          <dd className={row.hours === "Fechado" ? "text-muted-foreground" : ""}>
+            <HoursText hours={row.hours} />
+          </dd>
         </div>
       ))}
     </dl>
   );
+}
+
+/** Cada faixa ("12h às 15h") fica inteira numa linha; só quebra entre as faixas. */
+export function HoursText({ hours }: { hours: string }) {
+  return hours.split(" · ").map((range, i) => (
+    <span key={range}>
+      {i > 0 && " · "}
+      <span className="whitespace-nowrap">{range}</span>
+    </span>
+  ));
 }
 
 export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boolean }) {
@@ -57,7 +69,10 @@ export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boole
 
         <p className="mt-6 text-base">
           Telefone:{" "}
-          <a href={`tel:${unit.phone.replace(/\D/g, "")}`} className="font-semibold">
+          <a
+            href={`tel:${unit.phone.replace(/\D/g, "")}`}
+            className="font-semibold whitespace-nowrap"
+          >
             {unit.phone}
           </a>{" "}
           · WhatsApp:{" "}
@@ -65,15 +80,15 @@ export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boole
             href={whatsappLink(unit.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold"
+            className="font-semibold whitespace-nowrap"
           >
             {unit.whatsapp}
           </a>
         </p>
 
-        {/* Duas colunas iguais: os botões ficam do mesmo tamanho. */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <ButtonLink href="/reservas" className="px-5">
+        {/* Mesma largura lado a lado; sem espaço, cada um ocupa a linha inteira. */}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <ButtonLink href="/reservas" className="flex-1 basis-56 px-5 whitespace-nowrap">
             Reservar nesta unidade
           </ButtonLink>
           <ButtonLink
@@ -81,7 +96,7 @@ export function UnitCard({ unit, showMap = true }: { unit: Unit; showMap?: boole
             variant="outline"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5"
+            className="flex-1 basis-56 px-5 whitespace-nowrap"
           >
             Ver no Google Maps
           </ButtonLink>

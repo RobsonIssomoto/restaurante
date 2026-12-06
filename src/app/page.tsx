@@ -60,11 +60,12 @@ export default function Home() {
               {historia.title}
             </h1>
             <p className="text-on-dark/85 mt-6 max-w-[46ch] text-xl">{restaurante.description}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/reservas" variant="light">
+            {/* Botões do mesmo tamanho; no celular ocupam a largura toda. */}
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <ButtonLink href="/reservas" variant="light" className="sm:w-52">
                 Reservar mesa
               </ButtonLink>
-              <ButtonLink href="/cardapio" variant="outline-light">
+              <ButtonLink href="/cardapio" variant="outline-light" className="sm:w-52">
                 Ver cardápio
               </ButtonLink>
             </div>
