@@ -16,7 +16,7 @@ export function Footer() {
           </Link>
           <p className="mt-3 max-w-[30ch]">{restaurante.description}</p>
           <SocialLinks className="mt-6" />
-          <DeliveryLinks tone="dark" className="mt-6" />
+          <DeliveryLinks className="mt-8" />
         </div>
 
         <nav aria-label="Rodapé">

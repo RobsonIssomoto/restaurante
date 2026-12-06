@@ -29,10 +29,10 @@ export const restaurante = {
     galeria: true,
     delivery: true,
   },
-  // Apps de delivery (rodapé e cardápio). Deixe só os que o cliente usa.
+  // Apps de delivery (ícones no rodapé). Deixe só os que o cliente usa; troque pelos links da loja.
   delivery: [
-    { label: "iFood", url: "https://www.ifood.com.br/" },
-    { label: "99Food", url: "https://99app.com/food/" },
+    { app: "ifood", label: "iFood", url: "https://www.ifood.com.br/" },
+    { app: "99food", label: "99Food", url: "https://99app.com/food/" },
   ],
   reservas: {
     // Acima disso, a reserva vira pedido de evento/grupo.

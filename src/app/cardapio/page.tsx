@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AnchorNav } from "@/components/anchor-nav";
 import { CtaBand, DishCard, MenuGroupList } from "@/components/blocks";
 import { Carousel } from "@/components/carousel";
-import { DeliveryLinks } from "@/components/delivery-links";
 import { DietLegend } from "@/components/diet-icons";
 import { PageTransition } from "@/components/page-transition";
 import { Eyebrow } from "@/components/section";
@@ -27,7 +26,6 @@ export default function CardapioPage() {
             o cardápio muda com a estação.
           </p>
           <DietLegend className="mt-8" />
-          <DeliveryLinks className="mt-6" />
         </header>
 
         <AnchorNav

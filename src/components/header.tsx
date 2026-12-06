@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { navLinks, restaurante } from "@/config/restaurante";
 import { buttonBase, buttonVariants } from "./button-link";
+import { hasDelivery } from "./delivery-links";
 
 // Rolagem da página como "estado externo": no servidor conta como topo.
 const subscribeScroll = (onChange: () => void) => {
@@ -65,6 +66,15 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* Rola até os ícones de delivery no rodapé. */}
+          {hasDelivery && (
+            <a
+              href="#delivery"
+              className={`mr-3 hidden text-sm font-semibold no-underline lg:inline ${overlay ? "text-on-dark/85 hover:text-on-dark" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              Peça delivery
+            </a>
+          )}
           <Link
             href="/reservas"
             className={`${buttonBase} ${buttonVariants.primary} px-5 py-3 text-sm`}
@@ -86,13 +96,14 @@ export function Header() {
       {open && (
         <div
           id="menu-celular"
-          className="bg-background fixed inset-x-0 top-18 bottom-0 z-30 h-[calc(100svh-4.5rem)] overflow-y-auto px-6 py-10 md:hidden"
+          className="bg-background text-foreground fixed inset-x-0 top-18 bottom-0 z-30 h-[calc(100svh-4.5rem)] overflow-y-auto px-6 py-10 md:hidden"
         >
           <ul className="space-y-2">
             {[
               { href: "/", label: "Início" },
               ...navLinks,
               { href: "/reservas", label: "Reservas" },
+              ...(hasDelivery ? [{ href: "#delivery", label: "Peça delivery" }] : []),
             ].map((link) => (
               <li key={link.href}>
                 <Link
