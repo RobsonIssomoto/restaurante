@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { restaurante } from "@/config/restaurante";
@@ -88,6 +89,7 @@ export function ReservationForm() {
     if (isPastDate(date, new Date())) return setError("Escolha uma data a partir de hoje.");
     if (!slots.includes(time)) return setError("Escolha um horário disponível.");
     setError("");
+    track("reserva_enviada", { unidade: unit.slug, pessoas: people });
     openWhatsApp(
       unit.whatsapp,
       reservationMessage({
@@ -246,6 +248,7 @@ export function EventForm() {
     const date = String(data.get("data"));
     if (isPastDate(date, new Date())) return setError("Escolha uma data a partir de hoje.");
     setError("");
+    track("evento_enviado", { unidade: unit.slug });
     openWhatsApp(
       unit.whatsapp,
       eventMessage({

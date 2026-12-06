@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { Footer } from "@/components/footer";
@@ -40,6 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <WhatsAppFloat />
+        {/* Visitas por página (grátis na Vercel, sem cookies). Fora da Vercel não faz nada. */}
+        <Analytics />
       </body>
     </html>
   );
